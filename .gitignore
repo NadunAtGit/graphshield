@@ -1,0 +1,46 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---------- Virtual environment ----------
+.venv/
+venv/
+env/
+
+# ---------- Secrets ----------
+.env
+*.env
+kaggle.json
+
+# ---------- Data (keep folder structure only) ----------
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.zip
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- ML artefacts (later phases) ----------
+models/*
+!models/.gitkeep
+mlruns/
+mlartifacts/
+
+# ---------- Neo4j / Docker (later phases) ----------
+neo4j/data/
+neo4j/logs/
+
+# ---------- Frontend (later phases) ----------
+node_modules/
+frontend/build/
+frontend/dist/
+
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

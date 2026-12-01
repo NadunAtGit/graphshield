@@ -1,0 +1,17 @@
+# --- Data processing ---
+pandas
+numpy
+
+# --- Visualisation for EDA ---
+matplotlib
+seaborn
+
+# --- Graph exploration in Python (before Neo4j) ---
+networkx
+
+# --- Notebooks ---
+jupyterlab
+ipykernel
+
+# --- Dataset download ---
+kaggle
