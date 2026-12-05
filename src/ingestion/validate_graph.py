@@ -39,10 +39,11 @@ CHECKS = [
 ]
 
 # Measured here for the first time; compare with notebook Cells 14 and 16
+# Measured here for the first time; compare with notebook Cell 20
 REPORT_ONLY = [
-    ("Edges crossing time steps",
-     """MATCH (s:Transaction)-[:FLOWS_TO]->(d:Transaction)
-        WHERE s.timeStep <> d.timeStep RETURN count(*)""",0),
+    ("Illicit -> illicit edges",
+     """MATCH (:Transaction {knownClass: 'illicit'})-[:FLOWS_TO]->(:Transaction {knownClass: 'illicit'})
+        RETURN count(*)"""),
 ]
 
 
