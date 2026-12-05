@@ -76,3 +76,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    if failures:
+        raise SystemExit(f"\n{failures} check(s) FAILED ❌")
+    print("\nAll checks passed ✅")

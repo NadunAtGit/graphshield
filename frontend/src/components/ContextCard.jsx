@@ -1,9 +1,9 @@
 export default function ContextCard({ context, onSelect }) {
-  const rows = [
-    ["Transactions within 2 hops", context.neighboursWithin2Hops],
+    const rows = [
+    ["Transactions within 2 hops (any direction)", context.neighboursWithin2Hops],
     ["Predicted high-risk within 2 hops", context.highRiskWithin2Hops],
-    ["  … upstream (money came from)", context.upstreamHighRisk],
-    ["  … downstream (money went to)", context.downstreamHighRisk],
+    ["  … on money-flow paths into it", context.upstreamHighRisk],
+    ["  … on money-flow paths out of it", context.downstreamHighRisk],
     ["Confirmed illicit within 2 hops", context.confirmedIllicitWithin2Hops],
   ];
   const path = context.pathToNearestConfirmedIllicit;
@@ -14,6 +14,9 @@ export default function ContextCard({ context, onSelect }) {
           {rows.map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}
         </tbody>
       </table>
+      <div className="muted small">
+        Other neighbours are linked through shared counterparties (e.g. both paid the same transaction).
+      </div>
       <h4>Path to nearest confirmed illicit</h4>
       {path.length ? (
         <div className="path">

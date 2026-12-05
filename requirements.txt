@@ -1,24 +1,41 @@
+# ============================================================
+# GraphShield — full development environment
+# Runtime-only subset for Docker: requirements-docker.txt
+# Check installed versions: python scripts/print_versions.py
+# ============================================================
+
 # --- Data processing ---
-pandas
-numpy
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
 
 # --- Visualisation for EDA ---
-matplotlib
-seaborn
+matplotlib==3.11.2
+seaborn==0.13.2
 
 # --- Graph exploration in Python (before Neo4j) ---
-networkx
+networkx==3.7
 
 # --- Notebooks ---
-jupyterlab
-ipykernel
+jupyterlab==4.6.6
+ipykernel==7.4.0
 
 # --- Dataset download ---
-kaggle
+kaggle==2.2.5
 
-pyarrow==26.0.1
+# --- Graph database ---
+neo4j==6.4.1
+python-dotenv==1.2.4
+
+# --- Machine learning ---
 scikit-learn==1.9.1
+xgboost==3.4.1
+mlflow==3.18.0
 
 # --- Backend ---
-fastapi 
-uvicorn
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+
+# --- Testing ---
+pytest==<version>
+httpx==0.29.0

@@ -1,0 +1,13 @@
+.venv
+.git
+.env
+data
+models
+mlruns
+mlartifacts
+mlflow.db
+notebooks
+reports
+frontend
+**/__pycache__
+**/*.ipynb

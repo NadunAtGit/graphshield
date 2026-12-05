@@ -37,7 +37,7 @@ def list_transactions(
               "timeStep": timeStep}
     total = read(request, FILTER + "RETURN count(t) AS total", **params)[0]["total"]
     rows = read(request, FILTER + f"RETURN {TX_PROJECTION} AS tx "
-                "ORDER BY t.riskScore DESC SKIP $offset LIMIT $limit",
+                "ORDER BY t.riskScore DESC, t.txId SKIP $offset LIMIT $limit",
                 **params, offset=offset, limit=limit)
     return {"total": total, "limit": limit, "offset": offset,
             "items": [with_period(r["tx"]) for r in rows]}
@@ -59,7 +59,7 @@ MATCH (c:Transaction {{txId: $txId}})
 MATCH p = (c)-[:FLOWS_TO]-{{1,{hops}}}(n:Transaction)
 WHERE n <> c
 WITH c, n, min(length(p)) AS distance
-ORDER BY distance, n.riskScore DESC
+ORDER BY distance, n.riskScore DESC, n.txId
 WITH c, collect(n {{.txId, .knownClass, .riskScore, .riskBand, distance: distance}}) AS rows
 WITH c, size(rows) AS totalNeighbours, rows[..$limit] AS kept
 WITH c, totalNeighbours, kept, [c.txId] + [r IN kept | r.txId] AS ids
