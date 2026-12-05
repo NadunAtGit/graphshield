@@ -14,3 +14,10 @@ Phase 1 — Dataset exploration (in progress)
 ## Data
 The dataset is not committed to this repo. Download it from Kaggle:
 `kaggle datasets download -d ellipticco/elliptic-data-set -p data/raw --unzip`
+
+## Design decisions
+- **`knownClass` is a property, not a node label.** Ground truth stays opt-in in GDS
+  projections (prevents accidental label leakage) and is kept clearly separate from
+  model predictions (`riskScore`, Phase 5).
+- **Node features stay out of Neo4j.** The 165 anonymised features live in
+  `features.parquet` for ML; Neo4j holds structure only.
