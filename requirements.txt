@@ -15,3 +15,5 @@ ipykernel
 
 # --- Dataset download ---
 kaggle
+
+pyarrow==26.0.1
