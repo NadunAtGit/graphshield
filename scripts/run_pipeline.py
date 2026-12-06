@@ -3,6 +3,7 @@ Run the full GraphShield pipeline in order.
 
     python scripts/run_pipeline.py                     # build everything
     python scripts/run_pipeline.py --with-experiments  # also re-run Model A vs B (Phase 4)
+    python scripts/run_pipeline.py --with-seed-study   # also run the multi-seed robustness study
 
 Needs: raw Elliptic CSVs in data/raw/, and a running Neo4j with GDS.
 """
@@ -21,12 +22,15 @@ STEPS = [
     ("Score + write risk to Neo4j", "ml.training.score_all"),
 ]
 EXPERIMENTS = ("Model A vs B experiments", "ml.training.run_experiments")
+SEED_STUDY = ("Seed study (robustness of graph gain)", "ml.training.seed_study")
 
 
 def main() -> None:
     steps = list(STEPS)
     if "--with-experiments" in sys.argv:
         steps.insert(steps.index(("Train final model", "ml.training.train_final")), EXPERIMENTS)
+    if "--with-seed-study" in sys.argv:
+        steps.append(SEED_STUDY)
 
     start = time.perf_counter()
     for i, (name, module) in enumerate(steps, 1):

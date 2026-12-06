@@ -10,6 +10,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score
 from xgboost import XGBClassifier
 
+from ml.artifacts import model_tag
 from ml.data import PROCESSED_DIR, PROJECT_ROOT, TEST_STEPS, load_dataset
 from src.utils.neo4j_conn import DATABASE, get_driver
 
@@ -60,7 +61,7 @@ def main() -> None:
 
     rows = [{"txId": int(t), "riskScore": float(s), "riskBand": str(b)}
             for t, s, b in out.itertuples(index=False, name=None)]
-    version = f"{meta['model_name']}@{meta['model_version']}"
+    version = model_tag(meta, MODELS_DIR / meta["model_file"])   # name@version+fingerprint
 
     with get_driver() as driver:
         for q in INDEX_QUERIES:

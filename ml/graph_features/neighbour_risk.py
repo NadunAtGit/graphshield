@@ -19,15 +19,15 @@ from ml.data import AGG, LOCAL, PROCESSED_DIR, SEED, TEST_STEPS, TRAIN_STEPS, lo
 STAGE1_FEATURES = LOCAL + AGG   # own features only: no graph, no time_step
 
 
-def stage1_model() -> XGBClassifier:
+def stage1_model(seed: int = SEED) -> XGBClassifier:
     return XGBClassifier(
         n_estimators=300, learning_rate=0.05, max_depth=6,
         subsample=0.8, colsample_bytree=0.8, tree_method="hist",
-        eval_metric="aucpr", n_jobs=-1, random_state=SEED,
+        eval_metric="aucpr", n_jobs=-1, random_state=seed,
     )
 
 
-def stage1_scores(df: pd.DataFrame) -> pd.Series:
+def stage1_scores(df: pd.DataFrame, seed: int = SEED, verbose: bool = True) -> pd.Series:
     scores = pd.Series(np.nan, index=df.index, name="stage1Score")
     labelled = df["y"].notna()
 
@@ -36,14 +36,15 @@ def stage1_scores(df: pd.DataFrame) -> pd.Series:
     for fold, (fit_idx, hold_idx) in enumerate(GroupKFold(n_splits=5).split(steps, groups=steps), 1):
         fit_rows = df["time_step"].isin(steps[fit_idx]) & labelled
         hold_rows = df["time_step"].isin(steps[hold_idx])          # labelled AND unknown
-        model = stage1_model().fit(df.loc[fit_rows, STAGE1_FEATURES], df.loc[fit_rows, "y"].astype(int))
+        model = stage1_model(seed).fit(df.loc[fit_rows, STAGE1_FEATURES], df.loc[fit_rows, "y"].astype(int))
         scores[hold_rows] = model.predict_proba(df.loc[hold_rows, STAGE1_FEATURES])[:, 1]
-        print(f"  fold {fold}: held-out steps {sorted(steps[hold_idx].tolist())}")
+        if verbose:
+            print(f"  fold {fold}: held-out steps {sorted(steps[hold_idx].tolist())}")
 
     # --- Test steps: model trained on all labelled training steps ---
     fit_rows = df["time_step"].isin(TRAIN_STEPS) & labelled
     test_rows = df["time_step"].isin(TEST_STEPS)
-    model = stage1_model().fit(df.loc[fit_rows, STAGE1_FEATURES], df.loc[fit_rows, "y"].astype(int))
+    model = stage1_model(seed).fit(df.loc[fit_rows, STAGE1_FEATURES], df.loc[fit_rows, "y"].astype(int))
     scores[test_rows] = model.predict_proba(df.loc[test_rows, STAGE1_FEATURES])[:, 1]
 
     assert scores.notna().all(), "Some transactions have no stage-1 score"

@@ -10,6 +10,7 @@ import numpy as np
 import xgboost as xgb
 
 from backend.app.config import METADATA_PATH, MODELS_DIR
+from ml.artifacts import model_tag
 from ml.data import load_dataset
 
 GROUP_LABELS = {
@@ -28,19 +29,21 @@ def feature_group(name: str) -> str:
 
 
 class ModelService:
-    def __init__(self, booster: xgb.Booster, metadata: dict, features):
+    def __init__(self, booster: xgb.Booster, metadata: dict, features, tag: str):
         self.booster = booster
         self.meta = metadata
         self.features = features
         self.cols = metadata["features"]
+        self.tag = tag   # name@version+fingerprint of the exact model file loaded
 
     @classmethod
     def load(cls) -> "ModelService":
         meta = json.loads(METADATA_PATH.read_text())
+        model_path = MODELS_DIR / meta["model_file"]
         model = xgb.XGBClassifier()
-        model.load_model(MODELS_DIR / meta["model_file"])
+        model.load_model(model_path)
         features = load_dataset().set_index("txId")[meta["features"]]
-        return cls(model.get_booster(), meta, features)
+        return cls(model.get_booster(), meta, features, model_tag(meta, model_path))
 
     def explain(self, tx_id: int, top_n: int = 8) -> dict:
         if tx_id not in self.features.index:

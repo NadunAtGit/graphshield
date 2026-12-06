@@ -73,9 +73,10 @@ def main() -> None:
 
     print("\nAll checks passed ✅" if failures == 0 else f"\n{failures} check(s) FAILED ❌")
 
+    if failures:
+            raise SystemExit(f"\n{failures} check(s) FAILED ❌")
+    print("\nAll checks passed ✅")
 
 if __name__ == "__main__":
     main()
-    if failures:
-        raise SystemExit(f"\n{failures} check(s) FAILED ❌")
-    print("\nAll checks passed ✅")
+    
